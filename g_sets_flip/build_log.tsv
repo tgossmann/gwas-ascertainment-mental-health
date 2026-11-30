@@ -1,0 +1,70 @@
+step	trait	n
+catalog rows	all	1206717
+p < 5e-8	all	1017555
+single rsID with A/C/G/T reported allele	all	654836
+autosomal with GRCh38 position	all	649024
+SWB: unique SNPs (matched labels: wellbeing measurement)	SWB	458
+SWB: SNPs with effect direction	SWB	458
+NEU: unique SNPs (matched labels: neuroticism measurement)	NEU	1136
+NEU: SNPs with effect direction	NEU	1136
+DEPS: unique SNPs (matched labels: depressive symptom measurement)	DEPS	347
+DEPS: SNPs with effect direction	DEPS	347
+MDD: unique SNPs (matched labels: major depressive disorder)	MDD	778
+MDD: SNPs with effect direction	MDD	771
+ANX: unique SNPs (matched labels: anxiety; anxiety disorder; generalized anxiety disorder)	ANX	231
+ANX: SNPs with effect direction	ANX	231
+PTSD: unique SNPs (matched labels: post-traumatic stress disorder)	PTSD	182
+PTSD: SNPs with effect direction	PTSD	182
+SCZ: unique SNPs (matched labels: schizophrenia)	SCZ	809
+SCZ: SNPs with effect direction	SCZ	809
+BIP: unique SNPs (matched labels: bipolar disorder; bipolar i disorder)	BIP	201
+BIP: SNPs with effect direction	BIP	197
+ASD: unique SNPs (matched labels: autism; autism spectrum disorder)	ASD	18
+ASD: SNPs with effect direction	ASD	18
+ADHD: unique SNPs (matched labels: attention deficit-hyperactivity disorder)	ADHD	89
+ADHD: SNPs with effect direction	ADHD	86
+AN: unique SNPs (matched labels: anorexia nervosa)	AN	10
+AN: SNPs with effect direction	AN	10
+OCD: unique SNPs (matched labels: obsessive-compulsive disorder)	OCD	1
+OCD: SNPs with effect direction	OCD	1
+BIP: study GCST003724 direction-inverted vs other studies (0.00 of 7) -> flip	BIP	6
+NEU: study GCST007709 direction-inverted vs other studies (0.00 of 81) -> flip	NEU	300
+SWB: study GCST007337 inverted vs ANX+DEPS+MDD+NEU+PTSD (0.00 of 84) -> flip	SWB	146
+SWB: study GCST007338 inverted vs ANX+DEPS+MDD+NEU+PTSD (0.00 of 139) -> flip	SWB	188
+SWB: study GCST007341 inverted vs ANX+DEPS+MDD+NEU+PTSD (0.00 of 138) -> flip	SWB	225
+SWB: SNPs dropped, conflicting direction (after study QC)	SWB	3
+SWB: one SNP per 500 kb (after study QC)	SWB	206
+NEU: SNPs dropped, conflicting direction (after study QC)	NEU	0
+NEU: one SNP per 500 kb (after study QC)	NEU	264
+DEPS: SNPs dropped, conflicting direction (after study QC)	DEPS	0
+DEPS: one SNP per 500 kb (after study QC)	DEPS	192
+MDD: SNPs dropped, conflicting direction (after study QC)	MDD	0
+MDD: one SNP per 500 kb (after study QC)	MDD	308
+ANX: SNPs dropped, conflicting direction (after study QC)	ANX	0
+ANX: one SNP per 500 kb (after study QC)	ANX	127
+PTSD: SNPs dropped, conflicting direction (after study QC)	PTSD	0
+PTSD: one SNP per 500 kb (after study QC)	PTSD	117
+SCZ: SNPs dropped, conflicting direction (after study QC)	SCZ	7
+SCZ: one SNP per 500 kb (after study QC)	SCZ	353
+BIP: SNPs dropped, conflicting direction (after study QC)	BIP	0
+BIP: one SNP per 500 kb (after study QC)	BIP	118
+ASD: SNPs dropped, conflicting direction (after study QC)	ASD	0
+ASD: one SNP per 500 kb (after study QC)	ASD	17
+ADHD: SNPs dropped, conflicting direction (after study QC)	ADHD	0
+ADHD: one SNP per 500 kb (after study QC)	ADHD	52
+AN: SNPs dropped, conflicting direction (after study QC)	AN	0
+AN: one SNP per 500 kb (after study QC)	AN	9
+OCD: SNPs dropped, conflicting direction (after study QC)	OCD	0
+OCD: one SNP per 500 kb (after study QC)	OCD	1
+group compulsive: SNPs dropped, conflicting direction across traits	compulsive	0
+group compulsive: one SNP per locus	compulsive	10
+group internalizing: SNPs dropped, conflicting direction across traits	internalizing	0
+group internalizing: one SNP per locus	internalizing	400
+group neurodevelopmental: SNPs dropped, conflicting direction across traits	neurodevelopmental	0
+group neurodevelopmental: one SNP per locus	neurodevelopmental	65
+group sb: SNPs dropped, conflicting direction across traits	sb	7
+group sb: one SNP per locus	sb	403
+group wellbeing_spectrum: SNPs dropped, conflicting direction across traits	wellbeing_spectrum	3
+group wellbeing_spectrum: one SNP per locus	wellbeing_spectrum	326
+reference disease traits kept	reference	91
+reference SNPs (pruned)	reference	8236

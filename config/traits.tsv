@@ -1,0 +1,13 @@
+trait	label	group	qc_order	polarity	fecundity_ratio	note	trait_regex
+SWB	Well-being (life satisfaction, positive affect, SWB)	wellbeing_spectrum	2	-1		Baselmans et al. 2019 well-being spectrum; catalog maps LS, PA, SWB to 'wellbeing measurement'; risk allele = lowers trait	^(subjective )?well-?being( measurement)?$|^well-being spectrum$
+NEU	Neuroticism	wellbeing_spectrum	1	1		Baselmans et al. 2019 well-being spectrum	^neuroticism( measurement)?$
+DEPS	Depressive symptoms	wellbeing_spectrum	1	1		Baselmans et al. 2019 well-being spectrum	^depressive symptom( measurement)?s?$
+MDD	Major depressive disorder	internalizing	0	1	0.965	Grotzinger et al. internalizing factor; Power 2013: men 0.93, women ~1.0	^major depressive disorder$|^unipolar depression$|^depression$
+ANX	Anxiety disorders	internalizing	0	1		Grotzinger et al. internalizing factor	^anxiety disorder$|^generalized anxiety disorder$|^anxiety$
+PTSD	Post-traumatic stress disorder	internalizing	0	1		Grotzinger et al. internalizing factor	^post-traumatic stress disorder$
+SCZ	Schizophrenia	sb	0	1	0.35	Grotzinger et al. SB factor; Power 2013: men 0.23, women 0.47	^schizophrenia$
+BIP	Bipolar disorder	sb	0	1		Grotzinger et al. SB factor	^bipolar disorder$|^bipolar i disorder$
+ASD	Autism spectrum disorder	neurodevelopmental	0	1	0.365	Grotzinger et al. neurodevelopmental factor; Power 2013: men 0.25, women 0.48	^autism spectrum disorder$|^autism$
+ADHD	ADHD	neurodevelopmental	0	1		Grotzinger et al. neurodevelopmental factor	^attention deficit-?hyperactivity disorder$
+AN	Anorexia nervosa	compulsive	0	1		Grotzinger et al. compulsive factor	^anorexia nervosa$
+OCD	Obsessive-compulsive disorder	compulsive	0	1		Grotzinger et al. compulsive factor	^obsessive-compulsive disorder$

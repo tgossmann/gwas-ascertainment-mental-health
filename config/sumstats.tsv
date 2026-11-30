@@ -1,0 +1,28 @@
+# Full summary statistics for the lead-SNP analysis (13_sumstats_leads.py).
+# study: GWAS Catalog accession (downloaded by 00_download_sumstats.py) or PGC (download by hand).
+# polarity: -1 where a higher value is protective (well-being). The Baselmans 2019 files for
+# neuroticism and depressive symptoms are coded in the well-being direction (checked against
+# MDD and SCZ risk alleles: 0% and ~10% agreement with the reported sign), hence -1 as well.
+# scale: effect scale of the file (logOR for case-control studies, beta for quantitative traits)
+trait	group	polarity	study	file	scale	source
+LS	wellbeing_spectrum	-1	GCST007337	LS_Baselmans2019.h.tsv.gz	beta	Baselmans et al. 2019, life satisfaction
+PA	wellbeing_spectrum	-1	GCST007338	PA_Baselmans2019.h.tsv.gz	beta	Baselmans et al. 2019, positive affect
+NEU	wellbeing_spectrum	-1	GCST007339	NEU_Baselmans2019.h.tsv.gz	beta	Baselmans et al. 2019, neuroticism (the Nagel 2018 file has no effect sizes)
+DEPS	wellbeing_spectrum	-1	GCST007340	DEPS_Baselmans2019.h.tsv.gz	beta	Baselmans et al. 2019, depressive symptoms
+MDD	internalizing	1	PGC	MDD_PGC2025_EUR.tsv.gz	logOR	PGC MDD 2025 (Cell), European, without 23andMe if that is the public file
+ANX	internalizing	1	PGC	ANX_PGC2026_EUR.tsv.gz	logOR	PGC anxiety disorders 2026 (Nature Genetics), case-control, European
+PTSD	internalizing	1	PGC	PTSD_PGC2024_EUR.tsv.gz	logOR	PGC PTSD 2024 (Nature Genetics), European
+SCZ	sb	1	PGC	SCZ_PGC2022_EUR.tsv.gz	logOR	PGC schizophrenia 2022 (Nature), European
+BIP	sb	1	PGC	BIP_PGC2024_EUR.tsv.gz	logOR	PGC bipolar disorder 2024 (Nature), European
+ADHD	neurodevelopmental	1	PGC	ADHD_PGC2022.tsv.gz	logOR	PGC ADHD 2022 (Nature Genetics)
+ASD	neurodevelopmental	1	PGC	ASD_PGC2019.tsv.gz	logOR	PGC autism 2019 (Nature Genetics)
+AN	compulsive	1	PGC	AN_PGC2019.tsv.gz	logOR	PGC anorexia nervosa 2019 (Nature Genetics)
+OCD	compulsive	1	PGC	OCD_PGC2025_EUR.tsv.gz	logOR	PGC OCD 2025 (Nature Genetics), European
+CAD	reference_disease	1	GCST90132314	CAD_Aragam2022.h.tsv.gz	logOR	Aragam et al. 2022, European
+T2D	reference_disease	1	GCST90475667	T2D_Verma2024.h.tsv.gz	logOR	Verma et al. 2024 (Million Veteran Program), European
+IBD	reference_disease	1	GCST004131	IBD_deLange2017.h.tsv.gz	logOR	de Lange et al. 2017
+AST	reference_disease	1	GCST010042	AST_Han2020.h.tsv.gz	logOR	Han et al. 2020, European
+BRCA	reference_disease	1	GCST010098	BRCA_Zhang2020.h.tsv.gz	logOR	Zhang et al. 2020, European
+RA	reference_disease	1	GCST90132223	RA_Ishigaki2022.h.tsv.gz	logOR	Ishigaki et al. 2022, European
+AF	reference_disease	1	GCST006414	AF_Nielsen2018.h.tsv.gz	logOR	Nielsen et al. 2018
+PRCA	reference_disease	1	GCST006085	PRCA_Schumacher2018.h.tsv.gz	logOR	Schumacher et al. 2018

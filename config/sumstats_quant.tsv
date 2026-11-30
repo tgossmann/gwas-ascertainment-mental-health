@@ -1,0 +1,5 @@
+# Quantitative control traits (v8). polarity +1: risk allele = trait-increasing allele.
+# SBP accession is resolved by 00c_download_quant.py (Evangelou 2018, PubMed 30224653).
+trait	group	polarity	study	file	scale	source
+HGT	quantitative	1	GIANT	HGT_Yengo2022_EUR.tsv.gz	beta	Yengo et al. 2022, height, European, without 23andMe (GIANT)
+SBP	quantitative	1	Evangelou2018	SBP_Evangelou2018.tsv.gz	beta	Evangelou et al. 2018, systolic blood pressure (GWAS Catalog)

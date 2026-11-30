@@ -1,0 +1,3 @@
+trait	status	n_below_p	n_leads	columns
+HGT	ok	166792.0	2748.0	rsid=RSID;chr=CHR;pos=POS;ea=EFFECT_ALLELE;oa=OTHER_ALLELE;beta=BETA;se=SE;n=N;p=P;eaf=EFFECT_ALLELE_FREQ
+SBP	missing file			
