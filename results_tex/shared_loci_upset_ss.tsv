@@ -1,0 +1,30 @@
+groups	n_groups	n_loci
+Internalizing	1	414
+Schizophrenia–bipolar	1	351
+Internalizing & Schizophrenia–bipolar	2	201
+Well-being spectrum & Internalizing	2	139
+Well-being spectrum & Internalizing & Schizophrenia–bipolar	3	125
+Well-being spectrum	1	100
+Neurodevelopmental	1	72
+Well-being spectrum & Schizophrenia–bipolar	2	47
+Internalizing & Neurodevelopmental	2	41
+Compulsive	1	41
+Well-being spectrum & Internalizing & Schizophrenia–bipolar & Neurodevelopmental	4	35
+Well-being spectrum & Internalizing & Schizophrenia–bipolar & Compulsive	4	30
+Internalizing & Schizophrenia–bipolar & Neurodevelopmental	3	29
+Internalizing & Compulsive	2	24
+Well-being spectrum & Internalizing & Neurodevelopmental	3	22
+Schizophrenia–bipolar & Neurodevelopmental	2	19
+Internalizing & Schizophrenia–bipolar & Compulsive	3	18
+Schizophrenia–bipolar & Compulsive	2	18
+Well-being spectrum & Internalizing & Compulsive	3	15
+Well-being spectrum & Neurodevelopmental	2	10
+Well-being spectrum & Schizophrenia–bipolar & Neurodevelopmental	3	8
+Well-being spectrum & Schizophrenia–bipolar & Compulsive	3	6
+Well-being spectrum & Internalizing & Neurodevelopmental & Compulsive	4	6
+Internalizing & Neurodevelopmental & Compulsive	3	6
+Well-being spectrum & Internalizing & Schizophrenia–bipolar & Neurodevelopmental & Compulsive	5	5
+Internalizing & Schizophrenia–bipolar & Neurodevelopmental & Compulsive	4	2
+Schizophrenia–bipolar & Neurodevelopmental & Compulsive	3	2
+Well-being spectrum & Compulsive	2	2
+Neurodevelopmental & Compulsive	2	2
