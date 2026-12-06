@@ -44,6 +44,18 @@ def pc(x):
     return f"{100 * x:.1f}"
 
 
+def clump(x, win=500_000):
+    """Greedy clumping by p within +-win on the same chromosome (GRCh38)."""
+    x = x.sort_values("p")
+    keep, taken = [], {}
+    for i, r in zip(x.index, x.itertuples()):
+        lst = taken.setdefault(r.chr, [])
+        if all(abs(r.pos - q) > win for q in lst):
+            keep.append(i)
+            lst.append(r.pos)
+    return x.loc[keep]
+
+
 PK = {"eur": "Eur", "afr": "Afr"}
 NAMES = {"HGT": "Height", "WB": "Well-being spectrum", "INT": "Internalizing", "SB": "Schizophrenia--bipolar",
          "ND": "Neurodevelopmental", "COMP": "Compulsive", "ref": "Other diseases"}
@@ -86,6 +98,10 @@ lines = []
 binrows = []
 for pop in ("eur", "afr"):
     d = pd.read_csv(os.path.join(R, f"v8_matched_snps_{pop}.tsv.gz"), sep="\t")
+    # v26: psychiatric lead SNPs clumped jointly across the four psychiatric groups
+    # (as in 24_rare_check.py), so that a shared locus is counted once
+    psy = clump(d[d["set"].isin(["INT", "SB", "ND", "COMP"])].dropna(subset=["minor"]))
+    d = pd.concat([d[~d["set"].isin(["INT", "SB", "ND", "COMP"])], psy])
     d["cat"] = np.select([d["set"] == "ref", d["set"].isin(["INT", "SB", "ND", "COMP"]), d["set"] == "WB",
                           d["set"] == "HGT"], ["ref", "psy", "WB", "HGT"], "x")
     d["mb"] = pd.cut(d["maf"], EDG, labels=False, include_lowest=True)

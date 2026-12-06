@@ -54,7 +54,11 @@ python3 22_matched_spectrum.py --base .. --out ../results_tex --fig ../figures  
 python3 22_matched_spectrum.py --base .. --out ../results_tex --fig ../figures --thr 1e-6 --tag v11t6
 python3 22_matched_spectrum.py --base .. --out ../results_tex --fig ../figures --thr 5e-8 --tag v11t8
 python3 23_v8_tables.py --base .. --out ../results_tex
-python3 24_rare_check.py --out ../results_tex                                  # rare psychiatric lead SNPs
+python3 24_rare_check.py --out ../results_tex                                  # low-frequency lead SNPs (Suppl. Table 5)
+python3 25_check_wc_estimators.py --out ../results_tex                         # winner's-curse estimator check (simulation)
+python3 25b_wc_check_table.py --out ../results_tex                             # Suppl. Table 4
+python3 26_fig_lowfreq.py                                                       # Fig. 2
+python3 27_lowfreq_sensitivity.py --out ../results_tex --fig ../figures        # Suppl. Fig. 2
 
 echo "== 4/4 optional: effect directions of the well-being files (needs the downloaded summary statistics)"
 if ls ../sumstats/*_Baselmans2019.h.tsv.gz >/dev/null 2>&1; then

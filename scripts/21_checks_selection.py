@@ -57,16 +57,18 @@ def sgn(x):
 
 
 def shrink_factor(z, c=C5):
-    """Conditional MLE of the noncentrality given |Z| > c (winner's curse), as a factor of z."""
-    out = np.empty(len(z))
+    """Winner's-curse correction: mean of the conditional likelihood of the non-centrality
+    given |Z| > c (Ghosh et al. 2008, mu-tilde), as a factor of z; |Z| > 12 uncorrected.
+    v26: replaces the conditional MLE, which collapses towards zero just above the
+    threshold and biased the corrected expectation towards 50% (25_check_wc_estimators.py)."""
+    grid = np.linspace(0, 14, 2801)
+    logden = np.log(stats.norm.sf(c - grid) + stats.norm.cdf(-c - grid))
+    out = np.ones(len(z))
     for i, zz in enumerate(z):
-        if not np.isfinite(zz) or zz > 12:
-            out[i] = 1.0
-            continue
-        nll = lambda mu: -(stats.norm.logpdf(zz - mu)  # noqa: E731
-                           - np.log(stats.norm.sf(c - mu) + stats.norm.cdf(-c - mu)))
-        r = optimize.minimize_scalar(nll, bounds=(0, zz), method="bounded")
-        out[i] = r.x / zz
+        if np.isfinite(zz) and 0 < zz <= 12:
+            ll = stats.norm.logpdf(zz - grid) - logden
+            w = np.exp(ll - ll.max())
+            out[i] = (w * grid).sum() / w.sum() / zz
     return out
 
 
@@ -84,9 +86,22 @@ def with_expectation(d, shrink=None):
     return d
 
 
+def clump_joint(x, win=500_000):
+    """Greedy clumping by p within +-win on the same chromosome (GRCh38)."""
+    x = x.sort_values("p")
+    keep, taken = [], {}
+    for i, r in zip(x.index, x.itertuples()):
+        lst = taken.setdefault(r.chr, [])
+        if all(abs(r.pos - q) > win for q in lst):
+            keep.append(i)
+            lst.append(r.pos)
+    return x.loc[keep]
+
+
 def cc_frame(pop, shrink=None):
     grp, ref = (with_expectation(x, shrink) for x in store[pop])
     g = grp[grp["group"].isin(CC) & (grp["effect_scale"] == "logOR")].assign(psych=1.0)
+    g = clump_joint(g)  # v26: psychiatric lead SNPs clumped jointly across the four groups
     r = ref[ref["effect_scale"] == "logOR"].assign(psych=0.0)
     return pd.concat([g, r]).dropna(subset=["minor", "abs_effect"]).reset_index(drop=True)
 
@@ -114,10 +129,13 @@ def top_contrast(d, edges, psy_traits=None, eq=False, seed=None):
 
 
 rows = []
+EDGES = {}  # v26: quintile edges from the European frame, reused for other populations
 for pop, PK, plab in POPS[:2]:
     for corr in ("observed", "corrected"):
         d = cc_frame(pop, shrink=True if corr == "corrected" else None)
-        edges = np.quantile(d["abs_effect"], [0.2, 0.4, 0.6, 0.8])
+        if corr not in EDGES:
+            EDGES[corr] = np.quantile(d["abs_effect"], [0.2, 0.4, 0.6, 0.8])
+        edges = EDGES[corr]
         for subset, tr in (("all", None), ("large", LARGE)):
             for eq in (False, True):
                 r = top_contrast(d, edges, tr, eq,

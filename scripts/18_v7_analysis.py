@@ -287,6 +287,18 @@ for pop, PK, _ in POPS[:2]:
 
 
 # ---------------------------------------------------------------- effect-size regression, block bootstrap
+def clump_joint(x, win=500_000):
+    """Greedy clumping by p within +-win on the same chromosome (GRCh38)."""
+    x = x.sort_values("p")
+    keep, taken = [], {}
+    for i, r in zip(x.index, x.itertuples()):
+        lst = taken.setdefault(r.chr, [])
+        if all(abs(r.pos - q) > win for q in lst):
+            keep.append(i)
+            lst.append(r.pos)
+    return x.loc[keep]
+
+
 def logit_fit(X, y, w, it=25, off=None):
     beta = np.zeros(X.shape[1])
     off = 0 if off is None else off
@@ -307,6 +319,7 @@ reg = []
 for pop, PK, plab in POPS[:2]:
     grp, ref = (prep(x) for x in store[pop])
     g = grp[grp["group"].isin(CC) & (grp["effect_scale"] == "logOR")].assign(psych=1.0)
+    g = clump_joint(g)  # v26: shared psychiatric loci counted once
     r = ref[ref["effect_scale"] == "logOR"].assign(psych=0.0)
     d = pd.concat([g, r]).dropna(subset=["minor", "abs_effect"]).reset_index(drop=True)
     d["ebin"] = pd.qcut(d["abs_effect"], 5, labels=False)
@@ -352,23 +365,28 @@ open(os.path.join(a7.out, "table_v7_regression.tex"), "w").write("\n".join(lines
 
 # ---------------------------------------------------------------- Fig. 3: effect quintiles, expected, bootstrap CI
 TEXT, TEXT2 = "#191919", "#666666"
-plt.rcParams.update({"font.family": "sans-serif", "font.size": 8, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT,
-                     "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.spines.top": False,
-                     "axes.spines.right": False, "axes.linewidth": 0.6, "legend.frameon": False, "pdf.fonttype": 42})
-fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.1), sharey=True)
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"], "font.size": 8, "axes.edgecolor": TEXT2,
+                     "axes.labelcolor": TEXT, "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.spines.top": False,
+                     "axes.spines.right": False, "axes.linewidth": 0.6, "legend.frameon": False,
+                     "xtick.labelsize": 8, "ytick.labelsize": 8, "pdf.fonttype": 42})   # Arial/Helvetica >= 8 pt
+fig, axs = plt.subplots(1, 2, figsize=(6.5, 3.4), sharey=True)
 binrows = []
+QEDGES = None  # v26: quintile edges from the European frame, reused for African frequencies
 for ax, (pop, PK, plab) in zip(axs, POPS[:2]):
     grp, ref = (prep(x) for x in store[pop])
     g = grp[grp["group"].isin(CC) & (grp["effect_scale"] == "logOR")].assign(psych=1.0)
+    g = clump_joint(g)  # v26: shared psychiatric loci counted once
     r = ref[ref["effect_scale"] == "logOR"].assign(psych=0.0)
     d = pd.concat([g, r]).dropna(subset=["minor", "abs_effect"]).reset_index(drop=True)
-    d["ebin"] = pd.qcut(d["abs_effect"], 5, labels=False)
+    if QEDGES is None:
+        QEDGES = np.quantile(d["abs_effect"], [0.2, 0.4, 0.6, 0.8])
+    d["ebin"] = np.digitize(d["abs_effect"], QEDGES)
     Sb = {f"{s}{b}": d[(d["psych"] == ps) & (d["ebin"] == b)] for s, ps in (("psy", 1.0), ("oth", 0.0))
           for b in range(5)}
     bb = BootCol(Sb)
     edges = d.groupby("ebin")["abs_effect"].agg(["min", "max"])
-    for s, c, off, lab in (("oth", "#6e6e6e", -0.13, "Other diseases"),
-                           ("psy", "#e0457b", 0.13, "Psychiatric disorders (case-control)")):
+    for s, c, off, lab, mk in (("oth", "#6e6e6e", -0.13, "Other diseases", "o"),
+                               ("psy", "#e0457b", 0.13, "Psychiatric disorders (case-control)", "s")):
         fs, los, his, es = [], [], [], []
         for b in range(5):
             x = Sb[f"{s}{b}"]
@@ -381,10 +399,10 @@ for ax, (pop, PK, plab) in zip(axs, POPS[:2]):
                                 emin=edges.loc[b, "min"], emax=edges.loc[b, "max"]))
         xs = np.arange(1, 6) + off
         ax.vlines(xs, los, his, color=c, lw=1.3)
-        ax.plot(xs, fs, "o", ms=5, color=c, mec="white", mew=0.8, label=lab + ", observed")
+        ax.plot(xs, fs, mk, ms=5, color=c, mec="white", mew=0.8, label=lab + ", observed")   # marker as well as colour
         ax.plot(xs, es, "_", ms=9, mew=1.6, color=c, label=lab + ", expected without selection")
     labs = [f"{a:.3f}–\n{b:.3f}" if b < 1 else f">{a:.3f}" for a, b in edges[["min", "max"]].to_numpy()]
-    ax.set_xticks(range(1, 6), labs, fontsize=6)
+    ax.set_xticks(range(1, 6), labs, fontsize=8)
     ax.axhline(0.5, color=TEXT2, lw=0.8, ls=":")
     ax.set_ylim(0.36, 0.84)
     ax.set_yticks([0.4, 0.5, 0.6, 0.7, 0.8], ["40%", "50%", "60%", "70%", "80%"])
@@ -392,7 +410,7 @@ for ax, (pop, PK, plab) in zip(axs, POPS[:2]):
     ax.set_title(f"{plab} frequencies", loc="left", fontsize=8, color=TEXT)
 axs[0].set_ylabel("Risk allele is the minor allele")
 h, l = axs[0].get_legend_handles_labels()
-fig.legend(h, l, loc="lower center", ncol=2, fontsize=6.5, bbox_to_anchor=(0.5, -0.12))
+fig.legend(h, l, loc="lower center", ncol=1, fontsize=8, bbox_to_anchor=(0.5, -0.24))
 for i, ax in enumerate(axs):
     ax.text(-0.12, 1.06, "ab"[i], transform=ax.transAxes, fontsize=10, fontweight="bold")
 fig.tight_layout()

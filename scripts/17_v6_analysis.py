@@ -492,13 +492,13 @@ m("NflipWB", f"{int(store['eur'][0].query('group == \"wellbeing_spectrum\"')['tr
 TEXT, TEXT2 = "#191919", "#666666"
 COL = {"ref": "#6e6e6e", "WB": "#257de0", "INT": "#00b894", "SB": "#f47230", "POOL": "#191919"}
 LAB = {"ref": "Other diseases", "WB": "Well-being spectrum", "INT": "Internalizing", "SB": "Schizophrenia–bipolar",
-       "POOL": "Pooled (well-being,\ninternalizing, SZ–BIP)"}
+       "POOL": "Pooled (well-being,\ninternalizing,\nschizophrenia–bipolar)"}
 MARK = {"eur": "o", "afr": "s", "eas": "D", "sas": "^", "amr": "v"}
-plt.rcParams.update({"font.family": "sans-serif", "font.size": 8, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT,
-                     "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.spines.top": False,
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"], "font.size": 8, "axes.edgecolor": TEXT2,
+                     "axes.labelcolor": TEXT, "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.linewidth": 0.6, "legend.frameon": False,
-                     "pdf.fonttype": 42})
-fig, ax = plt.subplots(figsize=(5.0, 4.6))
+                     "xtick.labelsize": 8, "ytick.labelsize": 8, "pdf.fonttype": 42})   # Arial/Helvetica >= 8 pt
+fig, ax = plt.subplots(figsize=(5.2, 5.6))
 y, ticks = 0.0, []
 for i, k in enumerate(["ref", "WB", "INT", "SB", "POOL"]):
     top = y
@@ -508,7 +508,7 @@ for i, k in enumerate(["ref", "WB", "INT", "SB", "POOL"]):
         ax.plot(r.f, y, marker=MARK[pop], ms=5.5, color=COL[k], mec="white", mew=0.9, ls="")
         star = "" if k == "ref" or r.p >= 0.05 else " *"
         ax.text(1.02, y, f"{pc(r.f)}%{star}  {plab}", transform=ax.get_yaxis_transform(), va="center",
-                fontsize=6.3, color=TEXT2, clip_on=False)
+                fontsize=8, color=TEXT2, clip_on=False)
         y += 1
     if i % 2 == 0:
         ax.axhspan(top - 0.5, y - 0.5, color="#f5f5f5", zorder=0, lw=0)
@@ -518,13 +518,13 @@ for i, k in enumerate(["ref", "WB", "INT", "SB", "POOL"]):
 ax.axvline(0.5, color=TEXT2, lw=0.8, ls=":")
 ax.set_xlim(0.42, 0.62)
 ax.set_xticks([0.45, 0.5, 0.55, 0.6], ["45%", "50%", "55%", "60%"])
-ax.set_yticks([t[0] for t in ticks], [t[1] for t in ticks], fontsize=7.5)
+ax.set_yticks([t[0] for t in ticks], [t[1] for t in ticks], fontsize=8)
 ax.set_ylim(y - 0.5, -1.4)
 ax.tick_params(axis="y", length=0)
 ax.spines["left"].set_visible(False)
-ax.text(0.495, -1.05, "← risk allele less often minor", fontsize=6.5, color=TEXT2, ha="right", va="center")
-ax.text(0.505, -1.05, "more often minor →", fontsize=6.5, color=TEXT2, ha="left", va="center")
-ax.set_xlabel("Lead SNPs whose risk allele is the minor allele (95% block-bootstrap CI)")
+ax.text(0.495, -1.05, "← risk allele less often minor", fontsize=8, color=TEXT2, ha="right", va="center")
+ax.text(0.505, -1.05, "more often minor →", fontsize=8, color=TEXT2, ha="left", va="center")
+ax.set_xlabel("Lead SNPs whose risk allele is the minor allele\n(95% block-bootstrap CI)")
 fig.tight_layout()
 for e in ("pdf", "png"):
     fig.savefig(os.path.join(args.fig, f"Fig2_v6_minor_share.{e}"), dpi=200, bbox_inches="tight")

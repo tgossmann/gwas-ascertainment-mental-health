@@ -2,8 +2,8 @@
 
 Code and data for
 
-> Zarandooz S, Chen Y-C, Chollier M, Gossmann TI. **GWAS ascertainment
-> confounds signatures of selection across the mental health spectrum.**
+> Zarandooz S, Chen Y-C, Chollier M, Gossmann TI. **Discovery bias and an
+> excess of low-frequency risk alleles in psychiatric genetic association studies.**
 > (submitted)
 
 The analysis asks whether risk alleles at GWAS lead SNPs are more often the
@@ -13,8 +13,10 @@ well-being spectrum, four genomic factors of psychiatric disorders
 other diseases and height, using allele frequencies of five 1000 Genomes
 populations. It derives, for every lead SNP, the share of minor risk alleles
 expected **without selection** from GWAS discovery power, corrects effects for
-the winner's curse, and compares groups matched on allele frequency and
-variance explained.
+the winner's curse (mean of the conditional likelihood), compares groups
+matched on allele frequency and variance explained, and tests low-frequency
+lead SNPs (minor allele frequency < 5%) with traits as the unit of
+replication.
 
 ## Quick start: reproduce all results (no internet, ~5 min)
 
@@ -36,23 +38,26 @@ random seeds are fixed).
 | Table 1 (lead SNPs per trait) | `results_tex/table_v8_traits.tex` | `23_v8_tables.py` |
 | Table 2 (share by allele frequency) | `table_v8_mafbins.tex` | `23_v8_tables.py` |
 | Fig. 1 (naive share of minor risk alleles) | `figures/Fig2_v6_minor_share.pdf` | `17_v6_analysis.py` |
-| Fig. 2 (share by effect size) | `figures/Fig3_v7_effect_bins.pdf` | `18_v7_analysis.py` |
-| Fig. 3 (matched comparison) | `figures/Fig_v8_matched_spectrum.pdf` | `22_matched_spectrum.py` |
+| Fig. 2 (low-frequency lead SNPs) | `figures/Fig_v26_lowfreq.pdf` | `24_rare_check.py` → `26_fig_lowfreq.py` |
+| Fig. 3 (share by effect size) | `figures/Fig3_v7_effect_bins.pdf` | `18_v7_analysis.py` |
+| Fig. 4 (matched comparison) | `figures/Fig_v8_matched_spectrum.pdf` | `22_matched_spectrum.py` |
 | Suppl. Table 1 (GWAS used) | `table_v8_meta.tex` | `23_v8_tables.py` |
 | Suppl. Tables 2–3 (simulations) | `table_v7_simasc.tex`, `table_v11_simbins.tex` | `19_sim_ascertainment.py`, `19b_sim_ascertainment_bins.py` |
-| Suppl. Table 4 (rare psychiatric lead SNPs) | `table_v11_rare.tex` | `24_rare_check.py` |
-| Suppl. Table 5 (largest effects) | `table_v8_topq.tex` | `21_checks_selection.py` → `23_v8_tables.py` |
-| Suppl. Tables 6–7 (matched comparison, three thresholds) | `table_v8_matched.tex`, `table_v11_thresholds.tex` | `22_matched_spectrum.py` → `23_v8_tables.py` |
-| Suppl. Table 8, Suppl. Fig. 2 (fecundity) | `table_v8_fecundity.tex`, `FigS_v8_fecundity.pdf` | `21_checks_selection.py`, `23_v8_tables.py` |
-| Suppl. Tables 9, 10, 17, 19, 20 (thresholds, CpG, groups, two-statistics simulation, counts) | `table_v6_*.tex` | `17_v6_analysis.py` |
-| Suppl. Tables 11, 12, 14, 18 (leave-one-out, regression, catalogue versions, expectation) | `table_v7_*.tex` | `18_v7_analysis.py` |
-| Suppl. Tables 13, 21 (catalogue QC, odds ratios) | `table_inverted.tex`, `table_or.tex` | `06_make_tex.py` |
+| Suppl. Table 4 (winner's-curse estimator check) | `table_v26_wccheck.tex` | `25_check_wc_estimators.py` → `25b_wc_check_table.py` |
+| Suppl. Table 5 (low-frequency lead SNPs) | `table_v26_lowfreq.tex` | `24_rare_check.py` |
+| Suppl. Table 6 (largest effects) | `table_v8_topq.tex` | `21_checks_selection.py` → `23_v8_tables.py` |
+| Suppl. Tables 7–8 (matched comparison, three thresholds) | `table_v8_matched.tex`, `table_v11_thresholds.tex` | `22_matched_spectrum.py` → `23_v8_tables.py` |
+| Suppl. Fig. 2 (sensitivity of the low-frequency excess) | `figures/FigS_v28_lowfreq_sensitivity.pdf` | `27_lowfreq_sensitivity.py` |
+| Suppl. Table 9, Suppl. Fig. 3 (fecundity) | `table_v8_fecundity.tex`, `FigS_v8_fecundity.pdf` | `21_checks_selection.py`, `23_v8_tables.py` |
+| Suppl. Tables 10, 11, 18, 20, 21 (thresholds, CpG, groups, two-statistics simulation, counts) | `table_v6_*.tex` | `17_v6_analysis.py` |
+| Suppl. Tables 12, 13, 15, 19 (leave-one-out, regression, catalogue versions, expectation) | `table_v7_*.tex` | `18_v7_analysis.py` |
+| Suppl. Tables 14, 22 (catalogue QC, odds ratios) | `table_inverted.tex`, `table_or.tex` | `06_make_tex.py` |
 | Suppl. Fig. 1 (shared loci) | `Fig1_ss_shared_loci.pdf` | `11_upset.py` |
-| Suppl. Fig. 3 (joint allele state) | `Fig2_ss_odds_ratio.pdf` | `16_ss_summary.py` |
-| Suppl. Figs. 4–5 (catalogue analysis) | `Fig1_shared_loci.pdf`, `FigS_odds_ratio_populations.pdf` | `11_upset.py`, `10_figures_or.py` |
-| Numbers in the text | `results_tex/*numbers*.tex` (LaTeX macros) | scripts 06, 16–24 |
+| Suppl. Fig. 4 (joint allele state) | `Fig2_ss_odds_ratio.pdf` | `16_ss_summary.py` |
+| Suppl. Figs. 5–6 (catalogue analysis) | `Fig1_shared_loci.pdf`, `FigS_odds_ratio_populations.pdf` | `11_upset.py`, `10_figures_or.py` |
+| Numbers in the text | `results_tex/*numbers*.tex` (LaTeX macros) | scripts 06, 16–27 |
 
-Suppl. Table 15 (effect directions of the well-being files) comes from
+Suppl. Table 16 (effect directions of the well-being files) comes from
 `20_direction_check.py`, which needs the downloaded summary statistics.
 
 ## Included data
@@ -99,6 +104,12 @@ needed for the manuscript.
 
 Python ≥ 3.10 with numpy, pandas, scipy, matplotlib, statsmodels and requests
 (versions used: see `requirements.txt`).
+
+## Use of AI tools
+
+The analysis scripts and this README were written with the assistance of the
+large language model Claude (Anthropic); the authors specified the analyses
+and checked the code and its outputs (see Methods of the paper).
 
 ## Licence
 

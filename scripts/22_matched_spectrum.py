@@ -90,12 +90,18 @@ CTH = stats.norm.isf(a.thr / 2)
 
 
 def shrink(z, c=CTH):
+    """Winner's-curse correction: mean of the conditional likelihood of the non-centrality
+    given |Z| > c (Ghosh et al. 2008, mu-tilde), as a factor of z; |Z| > 12 uncorrected.
+    v26: replaces the conditional MLE, which collapses towards zero just above the
+    threshold and biased the corrected expectation towards 50% (25_check_wc_estimators.py)."""
+    grid = np.linspace(0, 14, 2801)
+    logden = np.log(stats.norm.sf(c - grid) + stats.norm.cdf(-c - grid))
     out = np.ones(len(z))
     for i, zz in enumerate(z):
-        if np.isfinite(zz) and zz <= 12:
-            nll = lambda mu: -(stats.norm.logpdf(zz - mu)  # noqa: E731
-                               - np.log(stats.norm.sf(c - mu) + stats.norm.cdf(-c - mu)))
-            out[i] = optimize.minimize_scalar(nll, bounds=(0, zz), method="bounded").x / zz
+        if np.isfinite(zz) and 0 < zz <= 12:
+            ll = stats.norm.logpdf(zz - grid) - logden
+            w = np.exp(ll - ll.max())
+            out[i] = (w * grid).sum() / w.sum() / zz
     return out
 
 
@@ -218,21 +224,24 @@ print(res.round(4).to_string())
 if a.tag != "v8":
     sys.exit(0)
 # figure: matched difference from other diseases, per group, European and African
-fig, ax = plt.subplots(figsize=(5.6, 3.4))
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"], "font.size": 8,
+                     "xtick.labelsize": 8, "ytick.labelsize": 8, "pdf.fonttype": 42})   # Arial/Helvetica >= 8 pt
+fig, ax = plt.subplots(figsize=(5.6, 3.6))
 order = ["HGT", "WB", "INT", "SB", "ND", "COMP"]
 col = {"eur": "#191919", "afr": "#e0457b"}
+mark = {"eur": "o", "afr": "s"}                      # marker as well as colour
 for j, (pop, _, plab) in enumerate(POPS):
     x = res[(res["pop"] == pop) & (res["stat"] == "minor")].set_index("set").loc[order]
     ys = np.arange(len(order)) + (j - 0.5) * 0.25
     ax.hlines(ys, 100 * x["lo"], 100 * x["hi"], color=col[pop], lw=1.4)
-    ax.plot(100 * x["diff"], ys, "o", color=col[pop], mec="white", ms=6, label=f"{plab} frequencies")
+    ax.plot(100 * x["diff"], ys, mark[pop], color=col[pop], mec="white", ms=6, label=f"{plab} frequencies")
 ax.axvline(0, color="#666666", lw=0.8, ls=":")
-ax.set_yticks(range(len(order)), [NAMES[k] for k in order], fontsize=7.5)
+ax.set_yticks(range(len(order)), [NAMES[k] for k in order], fontsize=8)
 ax.invert_yaxis()
 ax.set_xlabel("Share of minor risk alleles minus other diseases\nmatched on allele frequency and variance explained "
-              "(percentage points)", fontsize=7.5)
+              "(percentage points)", fontsize=8)
 ax.spines[["top", "right"]].set_visible(False)
-ax.legend(frameon=False, fontsize=7, loc="upper right")
+ax.legend(frameon=False, fontsize=8, loc="upper right")
 fig.tight_layout()
 for e in ("pdf", "png"):
     fig.savefig(os.path.join(a.fig, f"Fig_v8_matched_spectrum.{e}"), dpi=200, bbox_inches="tight")
