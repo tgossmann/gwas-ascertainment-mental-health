@@ -1,0 +1,17 @@
+wb_trait	lead_trait	subset	n	share_positive_as_coded
+LS	MDD	all	719	0.049
+LS	MDD	p<1e-3	180	0.0
+LS	SCZ	all	532	0.284
+LS	SCZ	p<1e-3	48	0.062
+PA	MDD	all	719	0.045
+PA	MDD	p<1e-3	201	0.0
+PA	SCZ	all	532	0.286
+PA	SCZ	p<1e-3	56	0.089
+NEU	MDD	all	719	0.046
+NEU	MDD	p<1e-3	253	0.0
+NEU	SCZ	all	532	0.295
+NEU	SCZ	p<1e-3	73	0.096
+DEPS	MDD	all	719	0.025
+DEPS	MDD	p<1e-3	279	0.0
+DEPS	SCZ	all	532	0.278
+DEPS	SCZ	p<1e-3	73	0.082
